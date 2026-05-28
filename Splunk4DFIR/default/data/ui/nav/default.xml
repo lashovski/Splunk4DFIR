@@ -1,0 +1,52 @@
+<nav search_view="search">
+  <collection label="Sigma Rules">
+    <view name="sigma_rule_catalogue"/>
+    <view name="sigma_rule_hits"/>
+    <view name="notables_endpoint"/>
+  </collection> 
+  <collection label="WinEventLog">
+    <view name="logon_events" />
+    <view name="hayabusa" />
+  </collection> 
+  <collection label="MemProcFS">
+    <view name="memprocfs_evil" />
+    <view name="memprocfs_proc" />
+  </collection> 
+  <collection label="NSM">
+    <view name="suricata_alerts" />
+    <view name="zeek" />
+  </collection> 
+  <collection label="EZ outputs"> 
+    <view name="execution_artifacts" />
+    <view name="prefetch" />
+    <view name="shimcache" />
+  </collection> 
+  <collection label="Timelines"> 
+    <view name="supertimeline" />
+    <view name="timeline" />
+  </collection> 
+  <collection label="Keywords Hunt">
+    <view name="kw_hunt_win" />
+    <view name="kw_hunt_supertimeline" />
+    <view name="kw_hunt_artifacts" />
+    <view name="kw_hunt_memprocfs" />
+    <view name="kw_hunt_syslog" />
+  </collection> 
+  <collection label="Cloud">
+    <view name="aws_cloudtrail_overview" />
+    <view name="gcp_audit_overview" />
+    <view name="suzaku_aws" />
+  </collection> 
+  <collection label="Syslog">
+    <view name="webaccesslogs_hunt" />
+    <view name="ssh_logons" />
+  </collection> 
+  <view name="autorunsc" />
+  <view name="loldrivers" />
+  <collection label="Default"> 
+  <view name="search" default="yes"/>
+  <view name="reports" />
+  <view name="alerts" />
+  <view name="dashboards" />
+  </collection> 
+</nav>

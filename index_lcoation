@@ -1,0 +1,1 @@
+docker exec -it test2 cat /opt/splunk/etc/apps/Splunk4DFIR/default/data/ui/views/hayabusa.xml
