@@ -157,3 +157,13 @@ If port `8000` is already in use by another container, the script will offer to 
 - Based on the official Docker image `splunk/splunk:9.2.1`
 - Designed for **isolated forensic labs** — not for production environments
 - The default password `changeme` must be changed before deployment
+
+---
+
+## 🤝 Acknowledgments
+
+Special thanks to [@stoykovstoyk](https://github.com/stoykovstoyk) for providing the initial project template and contributing to the development and finalization of this project.
+
+## 👥 Contributions
+
+This project was developed with contributions and support from [@stoykovstoyk](https://github.com/stoykovstoyk), who helped shape the final implementation and project structure.
