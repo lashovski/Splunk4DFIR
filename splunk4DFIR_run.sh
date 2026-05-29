@@ -65,14 +65,14 @@ RUN sudo microdnf -y --nodocs install jq git findutils
 
 # Pre-build app frameworks if needed
 COPY --chown=splunk:splunk ./Splunk4DFIR /opt/splunk/etc/apps/Splunk4DFIR
-RUN sudo git clone https://github.com/whikernel/evtx2splunk.git /opt/splunk/etc/apps/Splunk4DFIR/bin/evtx2splunk || true
+RUN sudo git clone https://gitlab-cyber.armf.bg/h.lashovski/splunk4dfir-dependencies.git /opt/splunk/etc/apps/Splunk4DFIR/bin/evtx2splunk || true
 RUN sudo chown -R splunk:splunk /opt/splunk/etc/apps/Splunk4DFIR/bin/evtx2splunk
 RUN sudo pip3 install -r /opt/splunk/etc/apps/Splunk4DFIR/bin/evtx2splunk/requirements.txt || true
 
 # Pull static resources
-RUN sudo curl -s https://raw.githubusercontent.com/mthcht/ThreatHunting-Keywords/main/threathunting-keywords.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/threathunting-keywords.csv || true
-RUN sudo curl -s https://raw.githubusercontent.com/magicsword-io/LOLDrivers/main/loldrivers.io/content/api/drivers.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/loldrivers.csv || true
-RUN sudo curl -s https://raw.githubusercontent.com/mthcht/awesome-lists/main/Lists/suspicious_http_user_agents_list.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/suspicious_http_user_agents_list.csv || true
+RUN sudo curl -s https://gitlab-cyber.armf.bg/h.lashovski/splunk4dfir-dependencies/-/raw/main/dependencies/threathunting-keywords.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/threathunting-keywords.csv || true
+RUN sudo curl -s https://gitlab-cyber.armf.bg/h.lashovski/splunk4dfir-dependencies/-/raw/main/dependencies/drivers.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/loldrivers.csv || true
+RUN sudo curl -s https://gitlab-cyber.armf.bg/h.lashovski/splunk4dfir-dependencies/-/raw/main/dependencies/suspicious_http_user_agents_list.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/suspicious_http_user_agents_list.csv || true
 RUN sudo chown -R splunk:splunk /opt/splunk/etc/apps/Splunk4DFIR/lookups/
 
 # AUTOMATION FIX: Direct XML Modification
