@@ -168,7 +168,7 @@ create_new_container() {
 
     if [ ! -f "./resources/sankey-diagram-custom-visualization_130.tgz" ]; then
         echo "[*] Downloading missing Sankey Diagram components to local workspace..."
-        curl -sL "https://splunkbase.splunk.com/apps/id/3112/asset/130" -o "./resources/sankey-diagram-custom-visualization_130.tgz" || true
+        curl -sL "https://github.com/stoykovstoyk/splunk4dfir-dependencies/blob/main/dependencies/splunk-sankey-diagram-custom-visualization_160.tgz" -o "./resources/sankey-diagram-custom-visualization_130.tgz" || true
     fi
 
     echo -n "Press any key when ready to launch the container..."
