@@ -65,14 +65,14 @@ RUN sudo microdnf -y --nodocs install jq git findutils
 
 # Pre-build app frameworks if needed
 COPY --chown=splunk:splunk ./Splunk4DFIR /opt/splunk/etc/apps/Splunk4DFIR
-RUN sudo git clone https://gitlab-cyber.armf.bg/h.lashovski/splunk4dfir-dependencies.git /opt/splunk/etc/apps/Splunk4DFIR/bin/evtx2splunk || true
+RUN sudo git clone https://github.com/stoykovstoyk/splunk4dfir-dependencies.git /opt/splunk/etc/apps/Splunk4DFIR/bin/evtx2splunk || true
 RUN sudo chown -R splunk:splunk /opt/splunk/etc/apps/Splunk4DFIR/bin/evtx2splunk
 RUN sudo pip3 install -r /opt/splunk/etc/apps/Splunk4DFIR/bin/evtx2splunk/requirements.txt || true
 
 # Pull static resources
-RUN sudo curl -s https://gitlab-cyber.armf.bg/h.lashovski/splunk4dfir-dependencies/-/raw/main/dependencies/threathunting-keywords.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/threathunting-keywords.csv || true
-RUN sudo curl -s https://gitlab-cyber.armf.bg/h.lashovski/splunk4dfir-dependencies/-/raw/main/dependencies/drivers.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/loldrivers.csv || true
-RUN sudo curl -s https://gitlab-cyber.armf.bg/h.lashovski/splunk4dfir-dependencies/-/raw/main/dependencies/suspicious_http_user_agents_list.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/suspicious_http_user_agents_list.csv || true
+RUN sudo curl -s https://raw.githubusercontent.com/stoykovstoyk/splunk4dfir-dependencies/refs/heads/main/dependencies/threathunting-keywords.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/threathunting-keywords.csv || true
+RUN sudo curl -s https://raw.githubusercontent.com/stoykovstoyk/splunk4dfir-dependencies/refs/heads/main/dependencies/drivers.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/loldrivers.csv || true
+RUN sudo curl -s https://raw.githubusercontent.com/stoykovstoyk/splunk4dfir-dependencies/refs/heads/main/dependencies/suspicious_http_user_agents_list.csv -o /opt/splunk/etc/apps/Splunk4DFIR/lookups/suspicious_http_user_agents_list.csv || true
 RUN sudo chown -R splunk:splunk /opt/splunk/etc/apps/Splunk4DFIR/lookups/
 
 # AUTOMATION FIX: Direct XML Modification
@@ -168,7 +168,7 @@ create_new_container() {
 
     if [ ! -f "./resources/sankey-diagram-custom-visualization_130.tgz" ]; then
         echo "[*] Downloading missing Sankey Diagram components to local workspace..."
-        curl -sL "https://splunkbase.splunk.com/apps/id/3112/asset/130" -o "./resources/sankey-diagram-custom-visualization_130.tgz" || true
+        curl -sL "https://github.com/stoykovstoyk/splunk4dfir-dependencies/blob/main/dependencies/splunk-sankey-diagram-custom-visualization_160.tgz" -o "./resources/sankey-diagram-custom-visualization_130.tgz" || true
     fi
 
     echo -n "Press any key when ready to launch the container..."
